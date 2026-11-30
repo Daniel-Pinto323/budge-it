@@ -5,3 +5,4 @@ data/
 *.sqlite3-shm
 __pycache__/
 .venv/
+CLAUDE.md
