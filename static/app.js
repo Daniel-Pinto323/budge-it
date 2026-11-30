@@ -820,15 +820,16 @@ $('#importCsvButton').addEventListener('click', () => {
   $('#importCsvForm').reset();
   $('#importCsvDetected').textContent = '';
   const csvIds = new Set(state.connections.filter(connection => connection.provider === 'csv').map(connection => connection.id));
-  $('#importCsvTarget').innerHTML = '<option value="">New account</option>' + state.accounts.filter(account => csvIds.has(account.connection_id))
+  $('#importCsvTarget').innerHTML = '<option value="">+ Add new account</option>' + state.accounts.filter(account => csvIds.has(account.connection_id))
     .map(account => `<option value="${esc(account.id)}" data-mask="${esc(account.mask || '')}" data-kind="${esc(account.kind)}">${esc(account.name)}${account.mask ? ` ••${esc(account.mask)}` : ''}</option>`).join('');
   syncImportTarget();
   $('#importCsvDialog').showModal();
 });
-// Choosing an existing account hides the name fields: the import goes into that account whatever it is called.
+// Choosing an existing account hides the new-account fields: the import goes into that account whatever it is called.
 function syncImportTarget() {
   const existing = !!$('#importCsvTarget').value;
-  $('#importCsvNameRow').hidden = existing;
+  // Name, type and last 4 only matter when creating a new account.
+  for (const id of ['NameRow', 'KindRow', 'MaskRow']) $('#importCsv' + id).hidden = existing;
   $('#importCsvAccount').required = !existing;
 }
 $('#importCsvTarget').addEventListener('change', syncImportTarget);
