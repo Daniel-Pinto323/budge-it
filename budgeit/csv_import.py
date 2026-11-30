@@ -131,7 +131,7 @@ def import_csv(user_id: int, data: dict[str, Any]) -> dict[str, int]:
     if not isinstance(text, str) or not text.strip():
         raise AppError("Choose a CSV file to import.")
     name = re.sub(r"\s+", " ", str(data.get("account") or "")).strip()[:60]
-    if not name:
+    if not name and not data.get("account_id"):  # picking an existing account hides the name field
         raise AppError("Account name is required.")
     detected, rows = _rows(text)
     kind = data.get("kind") if data.get("kind") in IMPORT_KINDS else detected  # applies to new accounts; edit it later in Accounts
